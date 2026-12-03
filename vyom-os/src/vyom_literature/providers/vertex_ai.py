@@ -41,6 +41,10 @@ RETRYABLE_STATUS = {429, 500, 502, 503, 504}
 
 MODEL_ID_PATTERN = re.compile(r"^[a-z0-9][a-z0-9._-]*$")
 REGION_PATTERN = re.compile(r"^[a-z0-9]+-[a-z0-9-]+$")
+# Google's global endpoint: no fixed processing region, so it is never used for
+# identifiable case data (see vyom_os.ai.gateway). Some models are pay-per-use
+# only here, not in a single region such as asia-south1.
+GLOBAL_REGION = "global"
 
 
 class VertexAiError(RuntimeError):
@@ -88,13 +92,16 @@ class VertexSettings:
         model = os.environ.get(f"{prefix}_MODEL_ID", "")
         sampler = os.environ.get(f"{prefix}_SAMPLER_VERSION", "")
         _require(bool(project), f"{prefix}_PROJECT_ID is required for Vertex AI")
-        _require(bool(model), f"{prefix}_MODEL_ID must be pinned (e.g. gemini-2.5-flash)")
+        _require(bool(model), f"{prefix}_MODEL_ID must be pinned (e.g. gemini-3.5-flash)")
         _require(bool(sampler), f"{prefix}_SAMPLER_VERSION is required")
         _require(
             MODEL_ID_PATTERN.match(model) is not None,
             f"{prefix}_MODEL_ID looks malformed: {model!r}",
         )
-        _require(REGION_PATTERN.match(region) is not None, f"{prefix}_REGION malformed")
+        _require(
+            region == GLOBAL_REGION or REGION_PATTERN.match(region) is not None,
+            f"{prefix}_REGION malformed",
+        )
         temperature = float(os.environ.get(f"{prefix}_TEMPERATURE", "0"))
         _require(0 <= temperature <= 2, "temperature must be within 0..2")
         max_tokens = int(os.environ.get(f"{prefix}_MAX_OUTPUT_TOKENS", "2048"))
@@ -131,8 +138,13 @@ class VertexSettings:
         )
 
     def endpoint(self) -> str:
+        host = (
+            "aiplatform.googleapis.com"
+            if self.region == GLOBAL_REGION
+            else f"{self.region}-aiplatform.googleapis.com"
+        )
         return (
-            f"https://{self.region}-aiplatform.googleapis.com/v1/projects/"
+            f"https://{host}/v1/projects/"
             f"{self.project_id}/locations/{self.region}/publishers/google/"
             f"models/{self.model_id}:generateContent"
         )

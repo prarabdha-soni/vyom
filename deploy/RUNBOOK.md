@@ -290,7 +290,15 @@ does this only as follows:
 Before you set `VYOM_AI_MODE=live`:
 
 1. Choose current GA Gemini versions that are served in `asia-south1`.
-   Confirm that neither is near its retirement date.
+   Confirm that neither is near its retirement date. **How it is served
+   matters.** As of 2026-12, Gemini 3.5 Flash in `asia-south1` is offered only
+   as reserved capacity (single-zone Provisioned Throughput, a paid
+   commitment), not pay-per-use. Pay-per-use is on the `global` endpoint and
+   the `us` / `eu` multi-regions. For a client pilot, either buy Provisioned
+   Throughput in `asia-south1` (needed for any hosted processing of case
+   data), or use `VERTEX_REGION=global` for public literature and drafting
+   only. The gateway never sends identifiable case data to `global`. The
+   staging overlay uses `global` with `gemini-3.5-flash`.
 2. Run the gold-set evaluation on public literature.
 3. Pin the exact IDs as `VERTEX_MODEL_ID` and `VERTEX_DRAFTING_MODEL_ID` in
    the production overlay. Change `VERTEX_SAMPLER_VERSION` whenever a model

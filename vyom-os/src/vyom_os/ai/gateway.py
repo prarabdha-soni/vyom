@@ -7,8 +7,9 @@ Data policy:
 * published literature (public text) may go to the hosted model;
 * case data from a company channel (safety mailbox, call centre, web form)
   goes to the hosted model only when the tenant allows hosted processing and
-  the model runs in the tenant's residency region; otherwise to the model in
-  the client's network; if there is none, the call is blocked and the case is
+  the model runs in the tenant's residency region (never Google's ``global``
+  endpoint, which has no fixed region); otherwise to the model in the
+  client's network; if there is none, the call is blocked and the case is
   entered by hand.
 Any failure raises ``AiFailure`` and the caller fails closed to manual work.
 """
@@ -20,6 +21,7 @@ from typing import Any, Callable
 
 from vyom_literature.cost import CostEvent, build_cost_event
 from vyom_literature.observability import new_correlation_id
+from vyom_literature.providers.vertex_ai import GLOBAL_REGION
 from vyom_literature.system_one import SystemOneRouter
 from vyom_os.ai import demo
 from vyom_os.ai.providers import AiResult, DemoProvider, OpenAICompatibleProvider, Provider, VertexGeminiProvider
@@ -85,7 +87,11 @@ class AiGateway:
         if hosted is not None:
             if not identifiable:
                 return hosted
-            if tenant.hosted_processing_allowed and hosted.region == tenant.residency_region:
+            if (
+                tenant.hosted_processing_allowed
+                and hosted.region != GLOBAL_REGION
+                and hosted.region == tenant.residency_region
+            ):
                 return hosted
         if self.local is not None:
             return self.local

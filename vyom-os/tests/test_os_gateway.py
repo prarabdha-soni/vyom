@@ -93,6 +93,33 @@ def test_vertex_request_uses_structured_output_and_system_instruction():
     assert body["systemInstruction"]["parts"][0]["text"] == CASE_EXTRACTION.system_instruction
 
 
+def test_vertex_global_endpoint_has_no_region_prefix(monkeypatch):
+    monkeypatch.setenv("VERTEX_PROJECT_ID", "sample-project")
+    monkeypatch.setenv("VERTEX_REGION", "global")
+    monkeypatch.setenv("VERTEX_MODEL_ID", "gemini-3.5-flash")
+    monkeypatch.setenv("VERTEX_SAMPLER_VERSION", "s1")
+    settings = VertexSettings.from_env("VERTEX")
+    assert settings.endpoint() == (
+        "https://aiplatform.googleapis.com/v1/projects/sample-project/locations/global/"
+        "publishers/google/models/gemini-3.5-flash:generateContent"
+    )
+    monkeypatch.setenv("VERTEX_REGION", "nowhere")
+    with pytest.raises(ValueError):
+        VertexSettings.from_env("VERTEX")
+
+
+def test_case_data_never_goes_to_the_global_endpoint():
+    global_settings = VertexSettings(project_id="sample-project", region="global", model_id="gemini-3.5-flash", sampler_version="s1")
+    hosted = VertexGeminiProvider(settings=global_settings, token_source=lambda: ("token", "test"), transport=lambda *a: {})
+    # Even a tenant recorded with "global" residency and hosted processing allowed.
+    tenant = _tenant(hosted_processing_allowed=True, residency_region="global")
+    gateway = AiGateway(mode="live", hosted_fast=hosted, local=_local())
+    assert gateway.choose(CASE_EXTRACTION, tenant, identifiable=True).provider_name == "local_model"
+    assert gateway.choose(REPORT_SECTION, tenant, identifiable=False).provider_name == "vertex_ai"
+    with pytest.raises(AiPolicyBlocked):
+        AiGateway(mode="live", hosted_fast=hosted).choose(CASE_EXTRACTION, tenant, identifiable=True)
+
+
 @pytest.mark.parametrize(
     "url, ok",
     [
