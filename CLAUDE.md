@@ -129,6 +129,11 @@ site.config.ts
    - a **target** — labelled as such (`(target)`, `DESIGN TARGETS`);
    - **sample data** — labelled with a `SAMPLE DATA` chip.
    A number that is none of these does not belong on the site.
+   **Exception (agreed 2026-12-06):** the literature pilot's owner-set terms in
+   `site.config.ts` → `pilot` — weeks, molecule count, `priceFromUsd` and
+   `priceFromInr` — may appear unlabelled on `/literature`, `/pricing`, How we
+   start and the home hero. Copy reads them from the config; never type them
+   into content files. Blank price fields mean no price is shown.
 3. **Sample screens use only fictional identifiers**: drug codes `VY-201`, `VY-305`,
    `VY-412`, case ids `VY-CASE-xxxx`, and `Vendor A`. Vendor A is marked `(FICTIONAL)`.
    The sample tenant is `demo-pharma`, marked `(FICTIONAL)` (agreed 2026-11-27;
