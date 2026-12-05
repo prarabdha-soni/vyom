@@ -1,6 +1,7 @@
-/** /pricing — shapes only. No rupee figures. */
+/** /pricing — pricing shapes; the only figure is the literature price from site.config.ts. */
 
 import { siteConfig } from '~/site.config';
+import { literaturePrice } from './literature';
 
 export const pricingPage = {
   eyebrow: 'PRICING',
@@ -10,7 +11,7 @@ export const pricingPage = {
   shapes: [
     {
       title: 'Literature screening',
-      body: 'Quoted per molecule per month after the pilot.',
+      body: literaturePrice ? `From ${literaturePrice}.` : 'Quoted per molecule per month after the pilot.',
       detail: `First ${siteConfig.pilot.weeks} weeks free for up to ${siteConfig.pilot.molecules} molecules.`,
     },
     {

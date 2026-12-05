@@ -46,7 +46,11 @@ export default function LiteraturePage() {
       {/* The five deliverables */}
       <Section id="deliverables" alt className="scroll-mt-20">
         <div className="flex flex-col gap-12">
-          <SectionHeading eyebrow={page.deliverables.eyebrow} heading={page.deliverables.heading} />
+          <SectionHeading
+            eyebrow={page.deliverables.eyebrow}
+            heading={page.deliverables.heading}
+            lead={page.deliverables.lead}
+          />
           <ol className="m-0 grid list-none grid-cols-[repeat(auto-fit,minmax(min(300px,100%),1fr))] gap-4 p-0">
             {page.deliverables.items.map((item, index) => (
               <li

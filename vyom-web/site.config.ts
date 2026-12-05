@@ -51,10 +51,11 @@ export const siteConfig = {
   founder: { name: 'Prarabdha Soni', bio: 'IITian (Senior software engineer)' },
   /**
    * The literature pilot. These are the only numbers literature copy may use.
-   * `priceFrom` stays empty until a price is agreed: pages then say the price
-   * is quoted per molecule after the pilot.
+   * Prices are per molecule per month, as plain figures without a symbol.
+   * Empty `priceFromUsd`: pages say the price is quoted after the pilot.
+   * Empty `priceFromInr`: only the USD price is shown.
    */
-  pilot: { weeks: 4, molecules: 5, priceFrom: '' as string },
+  pilot: { weeks: 4, molecules: 5, priceFromUsd: '10' as string, priceFromInr: '' as string },
   location: 'Gurugram, India',
   locationMono: 'GURUGRAM, INDIA',
 } as const;

@@ -2,7 +2,15 @@
 
 import { siteConfig } from '~/site.config';
 
-const { weeks, molecules, priceFrom } = siteConfig.pilot;
+const { weeks, molecules, priceFromUsd, priceFromInr } = siteConfig.pilot;
+
+/**
+ * "$X per molecule per month", plus " (₹Y for teams in India)" when an INR
+ * price is set; null while no price is set. Used here and on /pricing.
+ */
+export const literaturePrice = priceFromUsd
+  ? `$${priceFromUsd} per molecule per month${priceFromInr ? ` (₹${priceFromInr} for teams in India)` : ''}`
+  : null;
 
 export const literatureMeta = {
   title: 'Weekly literature screening',
@@ -22,6 +30,7 @@ export const literaturePage = {
   deliverables: {
     eyebrow: 'DELIVERABLES',
     heading: 'What you get every Monday.',
+    lead: 'Files arrive every Monday morning, your time.',
     items: [
       {
         title: 'Screening log (Excel)',
@@ -68,8 +77,8 @@ export const literaturePage = {
     points: [
       'Runs alongside your current process. Nothing in your systems changes.',
       'At the end, a short report compares our flags with your team’s decisions for the same weeks: what both found, what only one found, and the time your reviewer spent. You decide whether to continue.',
-      priceFrom
-        ? `After the pilot: from ${priceFrom} per molecule per month.`
+      literaturePrice
+        ? `After the pilot: from ${literaturePrice}.`
         : 'After the pilot: priced per molecule per month, quoted for your list.',
     ],
   },
@@ -77,7 +86,7 @@ export const literaturePage = {
   builtFor: {
     eyebrow: 'BUILT FOR',
     items: [
-      'In-house PV teams at generics and specialty pharma companies.',
+      'In-house PV teams at pharma, generics and biotech companies in India, the EU, the UK and the US.',
       'PV service providers and CROs screening literature for many clients. Use Vyom as your first pass; your clients stay yours.',
     ],
   },
@@ -102,6 +111,11 @@ export const literaturePage = {
       {
         question: 'Which sources do you cover?',
         answer: 'PubMed and Europe PMC. If you also screen Embase or local journals, tell us and we’ll agree how to cover them.',
+      },
+      {
+        question: 'We sell in the EU. Doesn’t EMA already screen the literature?',
+        answer:
+          'For some substances and journals, yes. We cover the rest: other journals, local literature, and the weekly log your inspectors will ask for. Tell us your markets and we’ll set the searches to match.',
       },
       { question: 'What about patient data?', answer: 'You send us none. We only read published literature.' },
     ],

@@ -50,7 +50,7 @@ export const contactPage = {
       { value: 'dossier', label: 'Periodic reports (design partner)' },
       { value: 'other', label: 'Something else' },
     ],
-    marketOptions: ['India', 'EU/UK', 'US', 'Other'],
+    marketOptions: ['India', 'EU', 'UK', 'US', 'Other'],
     screeningOptions: [
       { value: 'in-house-manual', label: 'In-house, by hand' },
       { value: 'in-house-tool', label: 'In-house, with a tool' },
