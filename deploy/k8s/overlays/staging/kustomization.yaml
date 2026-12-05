@@ -1,5 +1,5 @@
-# Staging: production's shape with one replica each, the demo rule engine and
-# the fictional sample workspace on. Give it its own project. Every
+# Staging: production's shape with one replica each, live Gemini on Vertex AI
+# and the fictional sample workspace on. Give it its own project. Every
 # environment-specific value lives in this file: replace each YOUR_* and
 # console-staging.YOUR_DOMAIN, then check
 #   kubectl kustomize deploy/k8s/overlays/staging | grep -nE 'YOUR_|example\.invalid|image: vyom-(os|web)$'
@@ -17,9 +17,22 @@ configMapGenerator:
     behavior: merge
     literals:
       - CLOUDSQL_INSTANCE=YOUR_STAGING_PROJECT:asia-south1:vyom-pg
-      # To rehearse live mode, set VYOM_AI_MODE=live and add the VERTEX_* lines
-      # from the production overlay (with this project).
-      - VYOM_AI_MODE=demo
+      # Live Gemini on Vertex AI (VYOM_AI_MODE=demo rehearses without it).
+      # As of 2026-12, Gemini 3.5 Flash is pay-per-use only on Google's
+      # `global` endpoint (and the us / eu multi-regions); asia-south1 offers
+      # it only as reserved capacity (Provisioned Throughput), which a free
+      # trial cannot buy. `global` has no fixed processing region, so the
+      # gateway never sends identifiable case data to it: public literature
+      # and report drafting (aggregates only) go to Gemini, and case intake
+      # stays manual unless an in-network model is configured. Staging holds
+      # fictional data only.
+      - VYOM_AI_MODE=live
+      - VERTEX_PROJECT_ID=YOUR_STAGING_PROJECT
+      - VERTEX_REGION=global
+      - VERTEX_MODEL_ID=gemini-3.5-flash
+      - VERTEX_DRAFTING_MODEL_ID=gemini-3.5-flash
+      # Change whenever a model or a setting changes (RUNBOOK.md §2.9).
+      - VERTEX_SAMPLER_VERSION=staging-gemini-3.5-flash-v1
       - NCBI_EMAIL=YOUR_TEAM_MAILBOX
   - name: vyom-web-config
     behavior: merge

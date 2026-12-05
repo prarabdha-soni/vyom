@@ -20,6 +20,8 @@ configMapGenerator:
       - VERTEX_REGION=asia-south1
       # Pin the exact model versions that passed the evaluation (RUNBOOK.md §2.9),
       # confirmed as served in VERTEX_REGION and not past their retirement date.
+      # In asia-south1 current Gemini Flash models are reserved capacity
+      # (Provisioned Throughput) only, not pay-per-use: see §2.9 before choosing.
       - VERTEX_MODEL_ID=YOUR_EVALUATED_SCREENING_MODEL
       - VERTEX_DRAFTING_MODEL_ID=YOUR_EVALUATED_DRAFTING_MODEL
       - VERTEX_SAMPLER_VERSION=vertex-v1
