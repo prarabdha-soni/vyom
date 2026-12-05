@@ -42,14 +42,9 @@ export const howWeStartPage = {
     heading: 'What people ask first.',
     items: [
       {
-        question: 'What data do you need to start?',
-        answer:
-          'For a literature benchmark: your search strategies and one quarter of past search results, with the screening decisions you made. For a case benchmark: one quarter of completed cases, in E2B(R3) or whatever export your safety database produces. Nothing live, and no integration — a secure file transfer is enough to begin.',
-      },
-      {
         question: 'How does pricing work?',
         answer:
-          'Per unit of work, not per person: per case processed, per case checked, per molecule per month for literature, or per report. The retrospective benchmark is free. We quote production pricing only after a parallel run, because until then neither of us knows the real volume and mix. Pricing is not published, because it depends on your portfolio — ask and we will send a quote.',
+          'Per unit of work, not per person: per case processed, per case checked, per molecule per month for literature, or per report.',
       },
       {
         question: 'How does validation work?',
@@ -59,12 +54,7 @@ export const howWeStartPage = {
       {
         question: 'What happens to our data?',
         answer:
-          'We do not process any customer data yet; these are our commitments for when we do. Customer data will be stored in India. Any processing outside India will be named in your agreement before your data is used. Each customer’s data will sit in its own isolated tenant, encrypted in transit and at rest. We will use hosted models only under zero-retention terms agreed in writing with the provider. We will not train models on your data without your written consent. You will be able to ask for your data to be deleted at any point, including after a benchmark.',
-      },
-      {
-        question: 'What if the benchmark makes us look bad?',
-        answer:
-          'The report is yours either way, and it is yours alone — we do not use your results as a reference or a case study without a separate written agreement. If the benchmark shows your current process is already ahead, we will tell you that.',
+          'We do not process any customer data yet; these are our commitments for when we do. Customer data will be stored in India. Any processing outside India will be named in your agreement before your data is used. Each customer’s data will sit in its own isolated tenant, encrypted in transit and at rest. We will use hosted models only under zero-retention terms agreed in writing with the provider. We will not train models on your data without your written consent. You will be able to ask for your data to be deleted at any point.',
       },
       {
         question: 'Do we have to replace our safety database?',
