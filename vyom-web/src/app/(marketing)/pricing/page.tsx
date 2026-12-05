@@ -6,13 +6,13 @@ import { ButtonLink, Card, PageHero, Section, SectionHeading } from '@/component
 export const metadata: Metadata = {
   title: 'Pricing',
   description:
-    'Vyom is priced per unit of work — per case, per molecule, per report. Production rates are quoted after a parallel run on your own data.',
+    'Vyom is priced per unit of work — per case, per molecule, per report.',
 };
 
 export default function PricingPage() {
   return (
     <>
-      <PageHero eyebrow={pricingPage.eyebrow} heading={pricingPage.heading} lead={pricingPage.lead}>
+      <PageHero eyebrow={pricingPage.eyebrow} heading={pricingPage.heading}>
         <div className="flex flex-wrap gap-3 pt-2">
           <ButtonLink href={pricingPage.cta.primary.href} size="lg">
             {pricingPage.cta.primary.label}
