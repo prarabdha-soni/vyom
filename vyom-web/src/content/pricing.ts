@@ -1,5 +1,7 @@
 /** /pricing — shapes only. No rupee figures. */
 
+import { siteConfig } from '~/site.config';
+
 export const pricingPage = {
   eyebrow: 'PRICING',
   heading: 'Pay per case, not per head.',
@@ -7,12 +9,13 @@ export const pricingPage = {
   shapesHeading: 'How we charge',
   shapes: [
     {
-      title: 'Per case',
-      body: 'End-to-end case processing, priced per case completed.',
+      title: 'Literature screening',
+      body: 'Quoted per molecule per month after the pilot.',
+      detail: `First ${siteConfig.pilot.weeks} weeks free for up to ${siteConfig.pilot.molecules} molecules.`,
     },
     {
-      title: 'Per molecule per month',
-      body: 'Literature screening for a molecule, billed monthly.',
+      title: 'Per case',
+      body: 'End-to-end case processing, priced per case completed.',
     },
     {
       title: 'Per case checked',

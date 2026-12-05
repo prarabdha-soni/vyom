@@ -9,7 +9,7 @@
 
 export type ProductSlug = 'radar' | 'verify' | 'dossier';
 
-export type ProductStatus = 'design-partners' | 'roadmap';
+export type ProductStatus = 'pilots' | 'design-partners' | 'roadmap';
 
 export type Product = {
   readonly slug: ProductSlug;
@@ -29,6 +29,8 @@ export type Product = {
   /** Pricing unit, shown in the module page hero. Never a number. */
   readonly pricingUnit: string;
   readonly status: ProductStatus;
+  /** The module's main button: on cards and in the module page hero. */
+  readonly cta: { readonly label: string; readonly href: string };
   /** What this module exists to fix. One paragraph. */
   readonly problem: string;
   /** What it does. Rendered as a ticked list. */
@@ -50,7 +52,8 @@ export type Product = {
 export const flagship: ProductSlug = 'verify';
 
 export const statusLabel: Record<ProductStatus, string> = {
-  'design-partners': 'DESIGN PARTNERS NOW',
+  pilots: 'PILOTS OPEN',
+  'design-partners': 'DESIGN PARTNERS WANTED',
   roadmap: 'ROADMAP',
 };
 
@@ -109,7 +112,8 @@ export const products: readonly Product[] = [
       'Companies that outsource literature screening today',
     ],
     sampleScreenLabel: 'ONE WEEK OF SCREENING',
-    status: 'design-partners',
+    status: 'pilots',
+    cta: { label: 'Start a free literature pilot', href: '/literature' },
   },
   {
     slug: 'verify',
@@ -167,6 +171,7 @@ export const products: readonly Product[] = [
     ],
     sampleScreenLabel: 'CASE QUEUE, CASE DETAIL AND QUALITY CHECKS',
     status: 'design-partners',
+    cta: { label: 'Join as a design partner', href: '/book-demo/?interest=verify' },
   },
   {
     slug: 'dossier',
@@ -216,6 +221,7 @@ export const products: readonly Product[] = [
     audience: ['Safety writers and qualified persons for pharmacovigilance'],
     sampleScreenLabel: 'REPORT WORKSPACE',
     status: 'design-partners',
+    cta: { label: 'Join as a design partner', href: '/book-demo/?interest=dossier' },
   },
 ];
 
@@ -255,9 +261,6 @@ export const capabilityMatrix: readonly MatrixRow[] = [
   { capability: 'Expert decision before anything is final', products: ['radar', 'verify', 'dossier'] },
   { capability: 'Audit trail and version history', products: ['radar', 'verify', 'dossier'] },
 ];
-
-export const matrixNote =
-  'A tick marks a capability the module states today. Signal management is on the roadmap.';
 
 /* ---------------------------------------------------------------------------
    Sample data for the product-page screens. Fictional codes only, and every

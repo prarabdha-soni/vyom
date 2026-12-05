@@ -5,13 +5,15 @@
  * target, or sample data shown behind a SAMPLE DATA chip.
  */
 
+import { siteConfig } from '~/site.config';
+
 const DELOITTE_PV =
   'https://www2.deloitte.com/us/en/pages/life-sciences-and-health-care/articles/transforming-pharmacovigilance-systems-automation-technology-analytics-for-patient-safety.html';
 
 export const homeMeta = {
   title: 'Vyom — Drug safety, proven on your own data',
   description:
-    'Literature screening, case checks and safety reports, with every finding linked to its source. Start with a free benchmark on one quarter of your past screening.',
+    `Literature screening, case checks and safety reports, with every finding linked to its source. Start with weekly literature screening, free for ${siteConfig.pilot.weeks} weeks, run alongside your current process.`,
 } as const;
 
 export const hero = {
@@ -26,8 +28,7 @@ export const hero = {
     highlight: 'your own data',
     after: '.',
   },
-  subline:
-    'Literature screening, case checks and safety reports, with every finding linked to its source. Start with a free benchmark on one quarter of your past screening.',
+  subline: `Start with weekly literature screening, free for ${siteConfig.pilot.weeks} weeks, run alongside your current process.`,
   /**
    * The first thing in the hero: opens the sample dashboard directly (as the PV reviewer; the top bar
    * switches role). Shown only while the sample workspace is on.
@@ -37,7 +38,7 @@ export const hero = {
     detail: 'Demo Pharma (FICTIONAL), no sign-up',
     href: '/demo-pharma/dashboard/',
   },
-  primaryCta: { label: 'Get a free benchmark', href: '/book-demo' },
+  primaryCta: { label: 'Start a free literature pilot', href: '/literature' },
   secondaryCta: { label: 'Explore the platform', href: '/platform' },
   footnote: 'Vyom connects and checks the evidence. Qualified people review it and decide.',
 } as const;

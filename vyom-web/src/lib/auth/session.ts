@@ -32,6 +32,7 @@ export const SESSION_COOKIE_OPTIONS = {
 
 /** First URL segments that are never a tenant slug. */
 export const RESERVED_PATHS = [
+  'literature',
   'products',
   'platform',
   'how-we-start',
@@ -56,6 +57,7 @@ const PUBLIC_EXACT = new Set([
   '/login',
   '/pricing',
   '/book-demo',
+  '/literature',
   '/intelligence',
   '/products',
   '/platform',
@@ -76,6 +78,7 @@ const PUBLIC_EXACT = new Set([
 ]);
 
 const PUBLIC_PREFIXES = [
+  '/literature/',
   '/products/',
   '/platform/',
   '/how-we-start/',

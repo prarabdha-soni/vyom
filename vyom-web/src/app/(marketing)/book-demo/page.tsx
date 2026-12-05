@@ -1,7 +1,7 @@
 import type { Metadata } from 'next';
 import { bookDemoPage } from '@/content/bookDemo';
 import { CheckIcon } from '@/components/icons';
-import { BenchmarkForm } from '@/components/contact/BenchmarkForm';
+import { DemoForm } from '@/components/contact/DemoForm';
 import { EmailFallback } from '@/components/contact/EmailFallback';
 import { SkyWash } from '@/components/site';
 import { Container, Eyebrow } from '@/components/ui';
@@ -38,7 +38,7 @@ export default function BookDemoPage() {
             </ul>
           </div>
           <div className="flex min-w-0 flex-col gap-4 flex-[1_1_380px]">
-            <BenchmarkForm />
+            <DemoForm />
             <EmailFallback />
           </div>
         </div>

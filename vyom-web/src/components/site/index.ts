@@ -7,3 +7,4 @@ export { MegaMenu } from './MegaMenu';
 export { MobileNav } from './MobileNav';
 export { NoticeBar } from './NoticeBar';
 export { SkyWash } from './SkyWash';
+export { FaqList } from './FaqList';

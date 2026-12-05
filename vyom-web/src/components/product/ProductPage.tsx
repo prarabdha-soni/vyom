@@ -37,8 +37,8 @@ export function ProductPage({ product }: { readonly product: Product }) {
           </p>
 
           <div className="flex flex-wrap items-center gap-3">
-            <ButtonLink href={productPage.cta.href} size="lg">
-              {roadmap ? productPage.cta.roadmapLabel : productPage.cta.label}
+            <ButtonLink href={product.cta.href} size="lg">
+              {product.cta.label}
               <ArrowRightIcon />
             </ButtonLink>
             <span className="flex min-h-[52px] items-center gap-2 font-mono text-[12.5px] tracking-[0.06em]">

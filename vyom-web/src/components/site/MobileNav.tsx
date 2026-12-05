@@ -3,7 +3,7 @@
 import * as Dialog from '@radix-ui/react-dialog';
 import Link from 'next/link';
 import { useState } from 'react';
-import { headerActions, platformMenu, primaryNav } from '@/content/site';
+import { headerActions, leadNav, platformMenu, primaryNav } from '@/content/site';
 import { products, statusLabel } from '@/content/products';
 import { CloseIcon, MenuIcon, productIcons } from '@/components/icons';
 import { ButtonLink, Chip } from '@/components/ui';
@@ -48,6 +48,14 @@ export function MobileNav() {
           </div>
 
           <nav aria-label="Main" className="flex flex-col gap-8 px-4 py-8">
+            <Link
+              href={leadNav.href}
+              onClick={close}
+              className="flex min-h-[48px] items-center border-b border-hairline pb-4 text-[18px] font-semibold text-primary"
+            >
+              {leadNav.label}
+            </Link>
+
             <ul className="m-0 flex list-none flex-col gap-1 p-0">
               <li className="pb-2 font-mono text-[11.5px] font-medium tracking-[0.12em] text-meta">
                 {platformMenu.heading}

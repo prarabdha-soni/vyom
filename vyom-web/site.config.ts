@@ -49,6 +49,12 @@ export const siteConfig = {
   /** The legal operator of the site, named on Privacy and Terms. */
   operator: 'Vyom AI',
   founder: { name: 'Prarabdha Soni', bio: 'IITian (Senior software engineer)' },
+  /**
+   * The literature pilot. These are the only numbers literature copy may use.
+   * `priceFrom` stays empty until a price is agreed: pages then say the price
+   * is quoted per molecule after the pilot.
+   */
+  pilot: { weeks: 4, molecules: 5, priceFrom: '' as string },
   location: 'Gurugram, India',
   locationMono: 'GURUGRAM, INDIA',
 } as const;

@@ -8,6 +8,7 @@ export const dynamic = 'force-static';
 /** Routes live here as they are built. */
 const routes = [
   '/',
+  '/literature',
   '/products',
   ...products.map((product) => `/products/${product.slug}`),
   '/platform',

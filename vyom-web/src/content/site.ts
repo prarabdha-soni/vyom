@@ -13,11 +13,14 @@ export const notice = {
   text: 'Product screens show sample data. Figures marked as targets are goals we will prove in pilots.',
 } as const;
 
-/** Links beside the Platform menu, which lists the modules itself. */
+/** The first menu item, before the Platform menu: the product we lead with. */
+export const leadNav: NavLink = { label: 'Literature screening', href: '/literature' };
+
+/** Links after the Platform menu, which lists the modules itself. */
 export const primaryNav: readonly NavLink[] = [
   ...(benchmarkPublished ? [{ label: 'VyomBench', href: '/benchmark' }] : []),
-  { label: 'Pricing', href: '/pricing' },
   { label: 'How we start', href: '/how-we-start' },
+  { label: 'Pricing', href: '/pricing' },
   { label: 'Company', href: '/company' },
 ];
 
@@ -34,7 +37,7 @@ export const platformMenu = {
 
 export const headerActions = {
   secondary: { label: 'Sign in', href: '/login' },
-  primary: { label: 'Book a demo', href: '/book-demo' },
+  primary: { label: 'Start a free pilot', href: '/literature' },
 } as const;
 
 export const footer = {
@@ -43,6 +46,7 @@ export const footer = {
     {
       title: 'MODULES',
       links: [
+        { label: 'Literature screening', href: '/literature' },
         { label: 'Vyom Radar', href: '/products/radar' },
         { label: 'Vyom Verify', href: '/products/verify' },
         { label: 'Vyom Dossier', href: '/products/dossier' },

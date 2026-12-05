@@ -1,9 +1,12 @@
 import Link from 'next/link';
-import { headerActions, primaryNav } from '@/content/site';
+import { headerActions, leadNav, primaryNav } from '@/content/site';
 import { ButtonLink, Container } from '@/components/ui';
 import { Logo } from './Logo';
 import { MegaMenu } from './MegaMenu';
 import { MobileNav } from './MobileNav';
+
+const navLinkClass =
+  'flex min-h-[40px] items-center rounded-full px-2.5 text-[14px] font-medium whitespace-nowrap text-secondary transition-colors hover:bg-raised hover:text-primary xl:px-3.5 xl:text-[15px]';
 
 export function Header() {
   return (
@@ -13,12 +16,15 @@ export function Header() {
           <Logo />
 
           <div className="hidden items-center gap-0.5 lg:flex">
+            <Link href={leadNav.href} className={navLinkClass}>
+              {leadNav.label}
+            </Link>
             <MegaMenu />
             {primaryNav.map((link) => (
               <Link
                 key={link.href}
                 href={link.href}
-                className="flex min-h-[40px] items-center rounded-full px-2.5 text-[14px] font-medium whitespace-nowrap text-secondary transition-colors hover:bg-raised hover:text-primary xl:px-3.5 xl:text-[15px]"
+                className={navLinkClass}
               >
                 {link.label}
               </Link>
