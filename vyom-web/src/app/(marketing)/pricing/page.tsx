@@ -34,6 +34,9 @@ export default function PricingPage() {
                   {shape.title}
                 </h2>
                 <p className="m-0 text-[15.5px] leading-[1.6] text-muted">{shape.body}</p>
+                {'detail' in shape ? (
+                  <p className="m-0 text-[15.5px] leading-[1.6] font-medium text-secondary">{shape.detail}</p>
+                ) : null}
               </Card>
             ))}
           </ul>

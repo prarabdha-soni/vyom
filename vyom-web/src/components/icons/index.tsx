@@ -335,7 +335,7 @@ export function IntakeIcon({ size = 22, ...props }: IconProps) {
   );
 }
 
-/** Connected nodes: the Live Safety Intelligence module. */
+/** Connected nodes. */
 export function NetworkIcon({ size = 22, ...props }: IconProps) {
   return (
     <Icon size={size} {...props}>

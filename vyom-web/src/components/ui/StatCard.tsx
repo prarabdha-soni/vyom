@@ -8,11 +8,14 @@ export function StatCard({
   value,
   label,
   source,
+  sourceHref,
   className,
 }: {
   readonly value: string;
   readonly label: string;
   readonly source: string;
+  /** The page or document the figure comes from. */
+  readonly sourceHref?: string;
   readonly className?: string;
 }) {
   return (
@@ -26,9 +29,19 @@ export function StatCard({
         {value}
       </span>
       <span className="text-[16px] leading-[1.5] text-muted">{label}</span>
-      <span className="mt-auto pt-2.5 font-mono text-[11.5px] tracking-[0.08em] text-meta">
-        {source}
-      </span>
+      {sourceHref ? (
+        <a
+          href={sourceHref}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="mt-auto inline-flex min-h-[44px] items-end pt-2.5 font-mono text-[11.5px] tracking-[0.08em] text-meta underline decoration-strong underline-offset-4 hover:text-secondary"
+        >
+          {source}
+          <span className="sr-only"> (opens in a new tab)</span>
+        </a>
+      ) : (
+        <span className="mt-auto pt-2.5 font-mono text-[11.5px] tracking-[0.08em] text-meta">{source}</span>
+      )}
     </div>
   );
 }

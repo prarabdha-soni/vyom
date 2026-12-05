@@ -1,21 +1,26 @@
 /** Navigation, footer and the sitewide notice. Copy only — no markup. */
 
+import { benchmarkPublished } from './benchmark';
+
 export type NavLink = {
   readonly label: string;
   readonly href: string;
 };
 
+/** Read together: "Concept preview. Product screens show sample data. …" */
 export const notice = {
-  label: 'CONCEPT PREVIEW',
-  text: 'Product screens show sample data, except Safety Intelligence, which shows public-source records. Figures marked as targets are goals we will prove in pilots.',
+  label: 'Concept preview.',
+  text: 'Product screens show sample data. Figures marked as targets are goals we will prove in pilots.',
 } as const;
 
-/** Links beside the Platform menu, which lists the modules itself. */
+/** The first menu item, before the Platform menu: the product we lead with. */
+export const leadNav: NavLink = { label: 'Literature screening', href: '/literature' };
+
+/** Links after the Platform menu, which lists the modules itself. */
 export const primaryNav: readonly NavLink[] = [
-  { label: 'Safety Intelligence', href: '/intelligence' },
-  { label: 'VyomBench', href: '/benchmark' },
-  { label: 'Pricing', href: '/pricing' },
+  ...(benchmarkPublished ? [{ label: 'VyomBench', href: '/benchmark' }] : []),
   { label: 'How we start', href: '/how-we-start' },
+  { label: 'Pricing', href: '/pricing' },
   { label: 'Company', href: '/company' },
 ];
 
@@ -32,7 +37,7 @@ export const platformMenu = {
 
 export const headerActions = {
   secondary: { label: 'Sign in', href: '/login' },
-  primary: { label: 'Book a demo', href: '/book-demo' },
+  primary: { label: 'Start a free pilot', href: '/literature' },
 } as const;
 
 export const footer = {
@@ -41,6 +46,7 @@ export const footer = {
     {
       title: 'MODULES',
       links: [
+        { label: 'Literature screening', href: '/literature' },
         { label: 'Vyom Radar', href: '/products/radar' },
         { label: 'Vyom Verify', href: '/products/verify' },
         { label: 'Vyom Dossier', href: '/products/dossier' },
@@ -52,7 +58,6 @@ export const footer = {
       title: 'PLATFORM',
       links: [
         { label: 'How it works', href: '/platform' },
-        { label: 'Safety Intelligence', href: '/intelligence' },
         { label: 'Official alerts', href: '/intelligence/alerts' },
         { label: 'Evaluation', href: '/platform#evaluation' },
         { label: 'Security and data', href: '/platform#security' },
@@ -76,7 +81,7 @@ export const footer = {
     { label: 'Terms', href: '/terms' },
   ],
   copyright:
-    '© 2026 Vyom. Concept preview: product screens show sample data; Safety Intelligence shows public-source records.',
+    '© 2026 Vyom. Concept preview: product screens show sample data.',
   meaning: 'Vyom (व्योम) is Sanskrit for sky.',
 } as const satisfies {
   tagline: string;

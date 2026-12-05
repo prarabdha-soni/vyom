@@ -1,4 +1,7 @@
-/** /pricing — shapes only. No rupee figures. */
+/** /pricing — pricing shapes; the only figure is the literature price from site.config.ts. */
+
+import { siteConfig } from '~/site.config';
+import { literaturePrice } from './literature';
 
 export const pricingPage = {
   eyebrow: 'PRICING',
@@ -7,12 +10,13 @@ export const pricingPage = {
   shapesHeading: 'How we charge',
   shapes: [
     {
-      title: 'Per case',
-      body: 'End-to-end case processing, priced per case completed.',
+      title: 'Literature screening',
+      body: literaturePrice ? `From ${literaturePrice}.` : 'Quoted per molecule per month after the pilot.',
+      detail: `First ${siteConfig.pilot.weeks} weeks free for up to ${siteConfig.pilot.molecules} molecules.`,
     },
     {
-      title: 'Per molecule per month',
-      body: 'Literature screening for a molecule, billed monthly.',
+      title: 'Per case',
+      body: 'End-to-end case processing, priced per case completed.',
     },
     {
       title: 'Per case checked',

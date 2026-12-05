@@ -1,9 +1,10 @@
 /**
- * Single source of flags and owner-supplied placeholders.
- *
- * Placeholders keep their square brackets until the owner replaces them, so an
- * unreplaced value is obvious on the page rather than silently shipping.
+ * Single source of flags and owner-supplied values (contact, operator, site
+ * address). `npm run check` fails if a bracketed placeholder ships.
  */
+
+/** The public site's address. Change this one line when the Vyom domain is live. */
+const SITE_URL = 'https://www.gloww.in';
 
 /**
  * Resolves the canonical origin for this build. See `siteConfig.url`.
@@ -12,24 +13,15 @@ function resolveSiteUrl(): string {
   const explicit = process.env.NEXT_PUBLIC_SITE_URL?.trim();
   if (explicit) return explicit.replace(/\/$/, '');
 
-  const vercel = process.env.VERCEL_PROJECT_PRODUCTION_URL?.trim();
-  if (vercel) return `https://${vercel.replace(/\/$/, '')}`;
-
-  return 'http://localhost:3000';
+  return SITE_URL;
 }
 
 export const siteConfig = {
   name: 'Vyom',
   /**
-   * Canonical origin, used for canonical URLs, sitemap.xml and the Open Graph
-   * image URL. Resolved at build time, in order:
-   *
-   *   1. NEXT_PUBLIC_SITE_URL          — set this once the real domain is live
-   *   2. VERCEL_PROJECT_PRODUCTION_URL — the project's vercel.app domain
-   *   3. http://localhost:3000         — local builds
-   *
-   * Deliberately not hardcoded: a guessed domain silently produces broken
-   * canonical, sitemap and share-image URLs.
+   * Canonical origin, used for metadataBase, canonical URLs, sitemap.xml,
+   * robots.txt and Open Graph. `SITE_URL` above, unless NEXT_PUBLIC_SITE_URL
+   * overrides it for one build (a client console host, for example).
    */
   url: resolveSiteUrl(),
   locale: 'en-IN',
@@ -52,15 +44,20 @@ export const siteConfig = {
    */
   sampleWorkspace: process.env.VYOM_SAMPLE_WORKSPACE !== 'off',
 
-  /** Placeholders — replace the bracketed values. */
-  email: '[YOUR EMAIL]',
+  /** Where demo requests, privacy questions and job applications go. */
+  email: 'prarabdha21@gmail.com',
+  /** The legal operator of the site, named on Privacy and Terms. */
+  operator: 'Vyom AI',
+  founder: { name: 'Prarabdha Soni', bio: 'IITian (Senior software engineer)' },
+  /**
+   * The literature pilot. These are the only numbers literature copy may use.
+   * Prices are per molecule per month, as plain figures without a symbol.
+   * Empty `priceFromUsd`: pages say the price is quoted after the pilot.
+   * Empty `priceFromInr`: only the USD price is shown.
+   */
+  pilot: { weeks: 4, molecules: 5, priceFromUsd: '10' as string, priceFromInr: '' as string },
   location: 'Gurugram, India',
   locationMono: 'GURUGRAM, INDIA',
 } as const;
 
 export type SiteConfig = typeof siteConfig;
-
-/** True while a placeholder is still unreplaced. */
-export function isPlaceholder(value: string): boolean {
-  return value.startsWith('[') && value.endsWith(']');
-}

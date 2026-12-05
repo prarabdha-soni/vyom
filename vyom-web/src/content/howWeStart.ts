@@ -1,63 +1,41 @@
-/** /how-we-start — the three stages in depth, plus the questions we are always asked. */
+/** /how-we-start — the three steps, plus the questions we are always asked. */
+
+import { siteConfig } from '~/site.config';
+
+const { weeks, molecules } = siteConfig.pilot;
 
 export const howWeStartPage = {
   eyebrow: 'HOW WE START',
   heading: 'Proof before price.',
   lead: 'See Vyom’s quality on your own data before you commit, and keep the evidence either way.',
 
-  stagesHeading: 'Three stages, about eleven weeks.',
+  stagesHeading: 'Three steps.',
 
   stages: [
     {
       number: '01',
-      chip: 'WEEKS 1–2 · FREE',
-      title: 'Retrospective benchmark',
-      summary:
-        'We re-run one quarter of your past literature or cases and show, item by item, what your current process caught and missed.',
+      title: 'Free pilot',
+      summary: `${weeks} weeks, up to ${molecules} molecules, on new articles, alongside your current process.`,
       tone: 'accent',
-      whatWeNeed: 'One quarter of past cases or literature search results, and the search strategies you used.',
-      whatYouGet: [
-        'An item-by-item comparison against your own completed work',
-        'Recall, precision and extraction completeness measured on your data',
-        'A written report you keep, whether or not you go further',
-      ],
-      commitment: 'No cost, no integration, no commitment.',
     },
     {
       number: '02',
-      chip: 'WEEKS 3–10',
-      title: 'Parallel run',
-      summary:
-        'Vyom works alongside your current process for eight weeks, measured against targets you agree up front.',
+      title: 'Paid screening',
+      summary: 'Per molecule per month. Your reviewer stays in charge.',
       tone: 'default',
-      whatWeNeed: 'A live feed of the same work your current process receives, and a named reviewer on your side.',
-      whatYouGet: [
-        'Weekly measurement against the recall, accuracy and turnaround targets you set',
-        'Your reviewers working in the console, so the handover is already done',
-        'A threshold proposal for your qualified person to approve or reject',
-      ],
-      commitment: 'Your existing process stays in charge throughout. Nothing we produce is submitted without your sign-off.',
     },
     {
       number: '03',
-      chip: 'WEEK 11 ONWARD',
-      title: 'Production',
-      summary:
-        'Per-case or per-molecule pricing, with quality targets written into the contract and backed by service credits.',
+      title: 'Add modules',
+      summary: 'Case processing, audit and reports, as design-partner programmes open.',
       tone: 'default',
-      whatWeNeed: 'A signed agreement, and the thresholds your qualified person approved in stage two.',
-      whatYouGet: [
-        'Pricing per case or per molecule, not per head',
-        'The targets from your pilot written into the contract',
-        'Service credits if we miss them, and monthly measurement either way',
-      ],
-      commitment: 'If the pilot does not clear the targets, there is nothing to sign.',
     },
   ],
 
-  needLabel: 'WHAT WE NEED',
-  getLabel: 'WHAT YOU GET',
-  commitmentLabel: 'COMMITMENT',
+  lookBack:
+    'Want a look back at a past quarter as well? We can run one. Before we start, we’ll agree how anything it finds will be handled.',
+
+  cta: { label: 'Start a free literature pilot', href: '/literature' },
 
   faq: {
     eyebrow: 'QUESTIONS',
@@ -81,7 +59,7 @@ export const howWeStartPage = {
       {
         question: 'What happens to our data?',
         answer:
-          'It is processed and stored in India, encrypted in transit and at rest, and isolated in your own tenant. We do not train models on it, and model providers are used under zero-retention terms. You can ask for your data to be deleted at any point, including after a benchmark. Access is logged in the same audit trail as everything else.',
+          'We do not process any customer data yet; these are our commitments for when we do. Customer data will be stored in India. Any processing outside India will be named in your agreement before your data is used. Each customer’s data will sit in its own isolated tenant, encrypted in transit and at rest. We will use hosted models only under zero-retention terms agreed in writing with the provider. We will not train models on your data without your written consent. You will be able to ask for your data to be deleted at any point, including after a benchmark.',
       },
       {
         question: 'What if the benchmark makes us look bad?',

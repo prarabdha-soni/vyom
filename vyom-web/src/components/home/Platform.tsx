@@ -1,10 +1,11 @@
 import Link from 'next/link';
+import { cn } from '@/lib/cn';
 import { platformModules } from '@/content/home';
 import { getProduct, statusLabel } from '@/content/products';
 import { ArrowRightIcon, CheckIcon, moduleIcons, productIcons } from '@/components/icons';
-import { Chip, Section, SectionHeading } from '@/components/ui';
+import { ButtonLink, Chip, Section, SectionHeading } from '@/components/ui';
 
-/** The three modules as large cards, then the public preview and the roadmap. */
+/** The three modules as large cards, then what is on the roadmap. */
 export function Platform() {
   return (
     <Section id="platform" alt>
@@ -48,24 +49,39 @@ export function Platform() {
                   ))}
                 </ul>
 
-                <div className="mt-auto flex flex-wrap items-center justify-between gap-3 border-t border-hairline pt-4">
-                  <Chip tone="default" size="sm">
-                    {statusLabel[product.status]}
-                  </Chip>
-                  <Link
-                    href={`/products/${product.slug}`}
-                    className="inline-flex min-h-[44px] items-center gap-1.5 text-[14px] font-medium text-primary hover:underline"
+                <div className="mt-auto flex flex-col gap-3 border-t border-hairline pt-4">
+                  <div className="flex flex-wrap items-center justify-between gap-3">
+                    <Chip tone="default" size="sm">
+                      {statusLabel[product.status]}
+                    </Chip>
+                    <Link
+                      href={`/products/${product.slug}`}
+                      className="inline-flex min-h-[44px] items-center gap-1.5 text-[14px] font-medium text-primary hover:underline"
+                    >
+                      {platformModules.moduleLinkLabel} {product.name}
+                      <ArrowRightIcon size={14} />
+                    </Link>
+                  </div>
+                  <ButtonLink
+                    href={product.cta.href}
+                    variant={product.status === 'pilots' ? 'primary' : 'secondary'}
+                    className="self-start"
                   >
-                    {platformModules.moduleLinkLabel} {product.name}
-                    <ArrowRightIcon size={14} />
-                  </Link>
+                    {product.cta.label}
+                  </ButtonLink>
                 </div>
               </li>
             );
           })}
         </ul>
 
-        <ul data-reveal className="m-0 grid list-none grid-cols-1 gap-4 p-0 md:grid-cols-2">
+        <ul
+          data-reveal
+          className={cn(
+            'm-0 grid list-none grid-cols-1 gap-4 p-0',
+            platformModules.more.length > 1 && 'md:grid-cols-2',
+          )}
+        >
           {platformModules.more.map((item) => {
             const Icon = moduleIcons[item.icon];
             return (

@@ -2,7 +2,8 @@ import type { Metadata } from 'next';
 import { siteConfig } from '~/site.config';
 import { contactPage } from '@/content/contact';
 import { CheckIcon } from '@/components/icons';
-import { BenchmarkForm } from '@/components/contact/BenchmarkForm';
+import { DemoForm } from '@/components/contact/DemoForm';
+import { EmailFallback } from '@/components/contact/EmailFallback';
 import { SkyWash } from '@/components/site';
 import { Container, Eyebrow } from '@/components/ui';
 
@@ -53,8 +54,9 @@ export default function ContactPage() {
             </span>
           </div>
 
-          <div className="min-w-0 flex-[1.1_1_440px]">
-            <BenchmarkForm />
+          <div className="flex min-w-0 flex-col gap-4 flex-[1.1_1_440px]">
+            <DemoForm />
+            <EmailFallback />
           </div>
         </div>
       </Container>

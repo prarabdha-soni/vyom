@@ -126,7 +126,7 @@ export default function PlatformPage() {
       {/* Security and data */}
       <Section id="security" alt>
         <div className="flex flex-col gap-10">
-          <SectionHeading eyebrow={security.eyebrow} heading={security.heading} />
+          <SectionHeading eyebrow={security.eyebrow} heading={security.heading} lead={security.lead} />
           <ul
             data-reveal
             className="m-0 grid list-none grid-cols-[repeat(auto-fit,minmax(min(300px,100%),1fr))] gap-4 p-0"

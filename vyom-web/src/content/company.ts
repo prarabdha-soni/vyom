@@ -20,14 +20,14 @@ export const companyPage = {
     lead: 'A small team by design. We would rather name the roles we have not filled than imply they are filled.',
     /**
      * `status` is deliberate: nobody is listed as present unless they are.
-     * Bios marked as a placeholder stay bracketed until they are written.
+     * An empty bio hides the bio line.
      */
     members: [
       {
-        name: 'Prarabdha',
+        name: siteConfig.founder.name,
         role: 'Founder & CEO',
         status: 'here',
-        bio: '[BIO PLACEHOLDER]',
+        bio: siteConfig.founder.bio,
       },
       {
         name: 'Head of Drug Safety',
@@ -41,18 +41,11 @@ export const companyPage = {
         status: 'hiring',
         bio: 'We are hiring. This role owns the evaluation gates, the audit trail and inspection readiness.',
       },
-      {
-        name: 'Medical advisory network',
-        role: 'Advisers',
-        status: 'placeholder',
-        bio: '[ADVISERS PLACEHOLDER]',
-      },
     ],
     statusLabel: {
       here: null,
       joining: 'JOINING SOON',
       hiring: 'HIRING',
-      placeholder: 'TO BE ANNOUNCED',
     },
   },
 
@@ -84,5 +77,6 @@ export const companyPage = {
     heading: 'Two roles open.',
     body: 'If you are a qualified safety physician or a quality and validation lead who has looked at how pharmacovigilance is done and thought it could be done properly, we would like to hear from you.',
     cta: 'Write to us',
+    writeTo: `Write to ${siteConfig.email}`,
   },
 } as const;

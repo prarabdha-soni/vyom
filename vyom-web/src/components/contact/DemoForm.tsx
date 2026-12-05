@@ -1,21 +1,28 @@
 'use client';
 
-import { useId, useState } from 'react';
+import { useId, useState, useSyncExternalStore } from 'react';
 import { siteConfig } from '~/site.config';
 import { contactPage } from '@/content/contact';
-import { submitBenchmarkRequest, type BenchmarkRequest } from '@/lib/api';
+import {
+  parseInterest,
+  submitDemoRequest,
+  type DemoRequest,
+  type Interest,
+  type Market,
+  type ScreeningToday,
+} from '@/lib/api';
 import { ArrowRightIcon, CheckIcon } from '@/components/icons';
 import { Button } from '@/components/ui';
 import { cn } from '@/lib/cn';
 
 const { form } = contactPage;
 
-type FieldName = 'name' | 'email' | 'company' | 'role' | 'molecules' | 'message';
-type Errors = Partial<Record<'name' | 'email' | 'company', string>>;
+type TextField = 'name' | 'email' | 'company' | 'role' | 'molecules' | 'message';
+type Errors = Partial<Record<'name' | 'email' | 'company' | 'molecules', string>>;
 
 const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
-const EMPTY: Record<FieldName, string> = {
+const EMPTY: Record<TextField, string> = {
   name: '',
   email: '',
   company: '',
@@ -24,20 +31,43 @@ const EMPTY: Record<FieldName, string> = {
   message: '',
 };
 
+const subscribeToNothing = () => () => {};
+const readInterestFromUrl = () => parseInterest(new URLSearchParams(window.location.search).get('interest'));
+
+const labelClass = 'flex flex-wrap items-center gap-2 text-[14px] font-medium text-secondary';
+const controlClass = 'rounded-button border bg-surface px-3.5 text-[15px] text-primary placeholder:text-meta';
+
+function Optional() {
+  return (
+    <span className="font-mono text-[11px] tracking-[0.08em] text-meta">
+      {form.optional.toUpperCase()}
+    </span>
+  );
+}
+
 /**
- * Collects a benchmark request and hands it to submitBenchmarkRequest().
+ * The one demo / pilot form, used on /book-demo, /contact and /literature.
  *
- * Today that builds a mailto: link, so nothing is sent anywhere and nothing
- * is stored. When the backend lands, only src/lib/api.ts changes.
+ * The interest is preselected from `?interest=literature|verify|dossier`
+ * (anything else is ignored), else from `defaultInterest`. Submitting hands
+ * the request to submitDemoRequest(); today that builds a mailto: link, so
+ * nothing is sent anywhere and nothing is stored.
  */
-export function BenchmarkForm() {
+export function DemoForm({ defaultInterest = 'literature' }: { readonly defaultInterest?: Interest }) {
   const id = useId();
   const [values, setValues] = useState(EMPTY);
-  const [interest, setInterest] = useState<BenchmarkRequest['interest']>(undefined);
+  // ?interest= is read on the client only, so the pages stay static.
+  const fromQuery = useSyncExternalStore(subscribeToNothing, readInterestFromUrl, () => null);
+  const [chosen, setInterest] = useState<Interest | null>(null);
+  const interest: Interest = chosen ?? fromQuery ?? defaultInterest;
+  const [markets, setMarkets] = useState<readonly Market[]>([]);
+  const [screening, setScreening] = useState<ScreeningToday | ''>('');
   const [errors, setErrors] = useState<Errors>({});
   const [submitted, setSubmitted] = useState(false);
   const [mailto, setMailto] = useState<string | null>(null);
   const [failure, setFailure] = useState<string | null>(null);
+
+  const moleculesRequired = interest === 'literature';
 
   function validate(): Errors {
     const next: Errors = {};
@@ -45,12 +75,19 @@ export function BenchmarkForm() {
     if (!values.email.trim()) next.email = form.errors.email;
     else if (!EMAIL.test(values.email.trim())) next.email = form.errors.emailFormat;
     if (!values.company.trim()) next.company = form.errors.company;
+    if (moleculesRequired && !values.molecules.trim()) next.molecules = form.errors.molecules;
     return next;
   }
 
-  function set(field: FieldName, value: string) {
+  function set(field: TextField, value: string) {
     setValues((current) => ({ ...current, [field]: value }));
     setErrors((current) => ({ ...current, [field]: undefined }));
+  }
+
+  function toggleMarket(market: Market, checked: boolean) {
+    setMarkets((current) =>
+      form.marketOptions.filter((m) => (m === market ? checked : current.includes(m))),
+    );
   }
 
   async function onSubmit(event: React.FormEvent<HTMLFormElement>) {
@@ -59,27 +96,24 @@ export function BenchmarkForm() {
     setErrors(found);
 
     if (Object.keys(found).length > 0) {
-      // Move focus to the first field that needs attention.
-      const first = (['name', 'email', 'company'] as const).find((key) => found[key]);
+      const first = (['name', 'email', 'company', 'molecules'] as const).find((key) => found[key]);
       if (first) document.getElementById(`${id}-${first}`)?.focus();
       return;
     }
 
-    const request: BenchmarkRequest = {
+    const request: DemoRequest = {
       name: values.name.trim(),
       email: values.email.trim(),
       company: values.company.trim(),
+      interest,
       ...(values.role.trim() ? { role: values.role.trim() } : {}),
-      ...(interest ? { interest } : {}),
-      message: [
-        values.molecules.trim() ? `Molecules: ${values.molecules.trim()}` : null,
-        values.message.trim(),
-      ]
-        .filter(Boolean)
-        .join('\n\n'),
+      ...(values.molecules.trim() ? { molecules: values.molecules.trim() } : {}),
+      ...(markets.length ? { markets } : {}),
+      ...(screening ? { screeningToday: screening } : {}),
+      ...(values.message.trim() ? { message: values.message.trim() } : {}),
     };
 
-    const result = await submitBenchmarkRequest(request);
+    const result = await submitDemoRequest(request);
 
     if (!result.ok) {
       setFailure(result.error);
@@ -122,7 +156,7 @@ export function BenchmarkForm() {
     <form
       noValidate
       onSubmit={onSubmit}
-      className="flex flex-col gap-5 rounded-panel border border-strong bg-panel p-7"
+      className="flex flex-col gap-5 rounded-panel border border-strong bg-panel p-5 sm:p-7"
     >
       <h3 className="m-0 text-[21px] font-semibold tracking-[-0.01em] text-primary">
         {form.heading}
@@ -168,52 +202,98 @@ export function BenchmarkForm() {
           onChange={(v) => set('role', v)}
           autoComplete="organization-title"
         />
-        <Field
-          id={`${id}-molecules`}
-          label={form.fields.molecules.label}
-          placeholder={form.fields.molecules.placeholder}
-          value={values.molecules}
-          onChange={(v) => set('molecules', v)}
-          inputMode="numeric"
-        />
-
-        <div className="flex flex-col justify-end gap-2">
-          <label
-            htmlFor={`${id}-interest`}
-            className="flex flex-wrap items-center gap-2 text-[14px] font-medium text-secondary"
-          >
-            {form.fields.interest.label}
-            <span className="font-mono text-[11px] tracking-[0.08em] text-meta">
-              {form.optional.toUpperCase()}
-            </span>
-          </label>
-          <select
-            id={`${id}-interest`}
-            value={interest ?? ''}
-            onChange={(event) =>
-              setInterest((event.target.value || undefined) as BenchmarkRequest['interest'])
-            }
-            className="min-h-[46px] rounded-button border border-button bg-surface px-3.5 text-[15px] text-primary"
-          >
-            <option value="">—</option>
-            {form.interestOptions.map((option) => (
-              <option key={option.value} value={option.value}>
-                {option.label}
-              </option>
-            ))}
-          </select>
-        </div>
       </div>
 
       <div className="flex flex-col gap-2">
-        <label
-          htmlFor={`${id}-message`}
-          className="flex flex-wrap items-center gap-2 text-[14px] font-medium text-secondary"
+        <label htmlFor={`${id}-interest`} className={labelClass}>
+          {form.fields.interest.label}
+        </label>
+        <select
+          id={`${id}-interest`}
+          value={interest}
+          onChange={(event) => {
+            setInterest(event.target.value as Interest);
+            setErrors((current) => ({ ...current, molecules: undefined }));
+          }}
+          className={cn(controlClass, 'min-h-[46px] min-w-0 border-button')}
         >
+          {form.interestOptions.map((option) => (
+            <option key={option.value} value={option.value}>
+              {option.label}
+            </option>
+          ))}
+        </select>
+      </div>
+
+      <div className="flex flex-col gap-2">
+        <label htmlFor={`${id}-molecules`} className={labelClass}>
+          {form.fields.molecules.label}
+          {moleculesRequired ? null : <Optional />}
+        </label>
+        <p id={`${id}-molecules-hint`} className="m-0 text-[13.5px] leading-[1.5] text-meta">
+          {form.fields.molecules.hint}
+        </p>
+        <textarea
+          id={`${id}-molecules`}
+          rows={4}
+          value={values.molecules}
+          required={moleculesRequired}
+          aria-invalid={errors.molecules ? true : undefined}
+          aria-describedby={cn(`${id}-molecules-hint`, errors.molecules && `${id}-molecules-error`)}
+          onChange={(event) => set('molecules', event.target.value)}
+          className={cn(controlClass, 'resize-y py-3', errors.molecules ? 'border-amber' : 'border-button')}
+        />
+        {errors.molecules ? (
+          <p id={`${id}-molecules-error`} className="m-0 text-[13.5px] text-amber">
+            {errors.molecules}
+          </p>
+        ) : null}
+      </div>
+
+      <fieldset className="m-0 flex min-w-0 flex-col gap-2.5 border-0 p-0">
+        <legend className={cn(labelClass, 'mb-2.5 p-0')}>
+          {form.fields.markets.label}
+          <Optional />
+        </legend>
+        <div className="flex flex-wrap gap-x-5 gap-y-2.5">
+          {form.marketOptions.map((market) => (
+            <label key={market} className="flex min-h-[28px] items-center gap-2 text-[15px] text-primary">
+              <input
+                type="checkbox"
+                checked={markets.includes(market)}
+                onChange={(event) => toggleMarket(market, event.target.checked)}
+                className="size-4 accent-[var(--color-accent)]"
+              />
+              {market}
+            </label>
+          ))}
+        </div>
+      </fieldset>
+
+      <div className="flex flex-col gap-2">
+        <label htmlFor={`${id}-screening`} className={labelClass}>
+          {form.fields.screeningToday.label}
+          <Optional />
+        </label>
+        <select
+          id={`${id}-screening`}
+          value={screening}
+          onChange={(event) => setScreening(event.target.value as ScreeningToday | '')}
+          className={cn(controlClass, 'min-h-[46px] min-w-0 border-button')}
+        >
+          <option value="">—</option>
+          {form.screeningOptions.map((option) => (
+            <option key={option.value} value={option.value}>
+              {option.label}
+            </option>
+          ))}
+        </select>
+      </div>
+
+      <div className="flex flex-col gap-2">
+        <label htmlFor={`${id}-message`} className={labelClass}>
           {form.fields.message.label}
-          <span className="font-mono text-[11px] tracking-[0.08em] text-meta">
-            {form.optional.toUpperCase()}
-          </span>
+          <Optional />
         </label>
         <textarea
           id={`${id}-message`}
@@ -221,7 +301,7 @@ export function BenchmarkForm() {
           value={values.message}
           placeholder={form.fields.message.placeholder}
           onChange={(event) => set('message', event.target.value)}
-          className="resize-y rounded-button border border-button bg-surface px-3.5 py-3 text-[15px] text-primary placeholder:text-meta"
+          className={cn(controlClass, 'resize-y border-button py-3')}
         />
       </div>
 
@@ -266,16 +346,9 @@ function Field({
 } & Omit<React.InputHTMLAttributes<HTMLInputElement>, 'id' | 'value' | 'onChange' | 'type'>) {
   return (
     <div className="flex flex-col justify-end gap-2">
-      <label
-        htmlFor={id}
-        className="flex flex-wrap items-center gap-2 text-[14px] font-medium text-secondary"
-      >
+      <label htmlFor={id} className={labelClass}>
         {label}
-        {!required ? (
-          <span className="font-mono text-[11px] tracking-[0.08em] text-meta">
-            {contactPage.form.optional.toUpperCase()}
-          </span>
-        ) : null}
+        {!required ? <Optional /> : null}
       </label>
       <input
         id={id}
@@ -286,10 +359,7 @@ function Field({
         aria-invalid={error ? true : undefined}
         aria-describedby={error ? `${id}-error` : undefined}
         onChange={(event) => onChange(event.target.value)}
-        className={cn(
-          'min-h-[46px] rounded-button border bg-surface px-3.5 text-[15px] text-primary placeholder:text-meta',
-          error ? 'border-amber' : 'border-button',
-        )}
+        className={cn(controlClass, 'min-h-[46px]', error ? 'border-amber' : 'border-button')}
         {...rest}
       />
       {error ? (

@@ -1,5 +1,4 @@
 import type { Metadata } from 'next';
-import { siteConfig, isPlaceholder } from '~/site.config';
 import { companyPage } from '@/content/company';
 import { contactMailto } from '@/lib/api';
 import { ArrowRightIcon } from '@/components/icons';
@@ -49,7 +48,6 @@ export default function CompanyPage() {
           >
             {team.members.map((member) => {
               const label = team.statusLabel[member.status];
-              const placeholder = isPlaceholder(member.bio);
               return (
                 <li
                   key={member.name}
@@ -69,15 +67,9 @@ export default function CompanyPage() {
                       ) : null}
                     </div>
                   </div>
-                  <p
-                    className={
-                      placeholder
-                        ? 'm-0 font-mono text-[12.5px] tracking-[0.06em] text-meta'
-                        : 'm-0 text-[15px] leading-[1.6] text-muted'
-                    }
-                  >
-                    {member.bio}
-                  </p>
+                  {member.bio.trim() ? (
+                    <p className="m-0 text-[15px] leading-[1.6] text-muted">{member.bio}</p>
+                  ) : null}
                 </li>
               );
             })}
@@ -119,9 +111,7 @@ export default function CompanyPage() {
             <ArrowRightIcon />
           </ButtonLink>
         </div>
-        <p className="mt-6 font-mono text-[12.5px] tracking-[0.06em] text-meta">
-          {siteConfig.email}
-        </p>
+        <p className="mt-6 font-mono text-[12.5px] tracking-[0.06em] text-meta">{careers.writeTo}</p>
       </Section>
     </>
   );

@@ -95,37 +95,33 @@ export const platformPage = {
 
   security: {
     eyebrow: 'SECURITY AND DATA',
-    heading: 'Where your data lives, and what touches it.',
+    heading: 'Our commitments for your data.',
+    lead: 'We do not process any customer data yet. These are the commitments we will hold to, in writing, when we do.',
     items: [
       {
         icon: 'pin',
-        title: 'Hosted in India',
-        body: 'Your data is processed and stored in Indian regions, under the DPDP Act.',
-      },
-      {
-        icon: 'lock',
-        title: 'Encrypted in transit and at rest',
-        body: 'Standard transport encryption, and encryption at rest for every store.',
+        title: 'Stored in India',
+        body: 'Customer data will be stored in India. Any processing outside India will be named in your agreement before your data is used.',
       },
       {
         icon: 'shield',
-        title: 'Isolated per customer',
-        body: 'Each customer’s data sits in its own isolated tenant. Nothing is pooled.',
+        title: 'Isolated and encrypted',
+        body: 'Each customer’s data will sit in its own isolated tenant, encrypted in transit and at rest.',
       },
       {
         icon: 'ban',
         title: 'No training on your data',
-        body: 'We do not train models on your data. If we ever propose to, it needs your written consent first, per product.',
+        body: 'We will not train models on your data without your written consent.',
       },
       {
         icon: 'clock',
         title: 'Zero-retention model providers',
-        body: 'Model providers are used under zero-retention terms, so prompts and outputs are not kept or trained on by them.',
+        body: 'We will use hosted models only under zero-retention terms agreed in writing with the provider.',
       },
       {
         icon: 'list',
-        title: 'Access is logged',
-        body: 'Who looked at what, and when, is recorded with the same audit trail as every other action.',
+        title: 'Access will be logged',
+        body: 'Who looked at what, and when, will be recorded in the same audit trail as every other action.',
       },
     ],
   },

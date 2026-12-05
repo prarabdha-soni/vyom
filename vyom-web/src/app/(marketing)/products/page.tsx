@@ -3,7 +3,7 @@ import Link from 'next/link';
 import { productsIndex } from '@/content/productPage';
 import { capabilityMatrix, products, statusLabel } from '@/content/products';
 import { ArrowRightIcon, CheckIcon, productIcons } from '@/components/icons';
-import { Chip, Eyebrow, ScrollableTable, Section } from '@/components/ui';
+import { ButtonLink, Chip, Eyebrow, ScrollableTable, Section } from '@/components/ui';
 
 export const metadata: Metadata = {
   title: 'Modules',
@@ -34,29 +34,40 @@ export default function ProductsPage() {
               const Icon = productIcons[product.slug];
               const roadmap = product.status === 'roadmap';
               return (
-                <li key={product.slug} className="flex">
+                <li
+                  key={product.slug}
+                  className="group relative flex flex-col gap-4 rounded-panel border border-line bg-surface p-7 transition-colors hover:border-strong hover:bg-raised"
+                >
+                  <div className="flex items-center justify-between gap-3">
+                    <span className="flex size-[42px] shrink-0 items-center justify-center rounded-button border border-strong bg-raised text-primary">
+                      <Icon />
+                    </span>
+                    <Chip tone={roadmap ? 'dashed' : 'default'}>
+                      {statusLabel[product.status]}
+                    </Chip>
+                  </div>
+                  {/* The name links the whole card; the module button sits above that link. */}
                   <Link
                     href={`/products/${product.slug}`}
-                    className="group flex w-full flex-col gap-4 rounded-panel border border-line bg-surface p-7 transition-colors hover:border-strong hover:bg-raised"
+                    className="flex items-center justify-between gap-3 text-[17px] font-semibold text-primary after:absolute after:inset-0 after:rounded-panel"
                   >
-                    <div className="flex items-center justify-between gap-3">
-                      <span className="flex size-[42px] shrink-0 items-center justify-center rounded-button border border-strong bg-raised text-primary">
-                        <Icon />
-                      </span>
-                      <Chip tone={roadmap ? 'dashed' : 'default'}>
-                        {statusLabel[product.status]}
-                      </Chip>
-                    </div>
-                    <span className="text-[17px] font-semibold text-primary">{product.name}</span>
-                    <p className="m-0 text-[15px] leading-[1.6] text-muted">{product.summary}</p>
-                    <div className="mt-auto flex items-center justify-between gap-3 pt-2">
-                      <Chip>{product.pricing}</Chip>
-                      <ArrowRightIcon
-                        size={16}
-                        className="shrink-0 text-dash transition-colors group-hover:text-primary"
-                      />
-                    </div>
+                    {product.name}
+                    <ArrowRightIcon
+                      size={16}
+                      className="shrink-0 text-dash transition-colors group-hover:text-primary"
+                    />
                   </Link>
+                  <p className="m-0 text-[15px] leading-[1.6] text-muted">{product.summary}</p>
+                  <div className="mt-auto flex flex-wrap items-center justify-between gap-3 pt-2">
+                    <Chip>{product.pricing}</Chip>
+                    <ButtonLink
+                      href={product.cta.href}
+                      variant={product.status === 'pilots' ? 'primary' : 'secondary'}
+                      className="relative z-10"
+                    >
+                      {product.cta.label}
+                    </ButtonLink>
+                  </div>
                 </li>
               );
             })}

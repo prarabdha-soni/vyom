@@ -2,12 +2,6 @@
 
 export const productPage = {
   pricingLabel: 'PRICING',
-  cta: {
-    href: '/contact',
-    label: 'Get a free benchmark',
-    /** Roadmap modules cannot be benchmarked yet, so they ask differently. */
-    roadmapLabel: 'Talk to us about this',
-  },
 
   problemEyebrow: 'THE PROBLEM',
 
@@ -40,7 +34,7 @@ export const productsIndex = {
   matrixEyebrow: 'CAPABILITY MATRIX',
   matrixHeading: 'What each module covers.',
   matrixLead:
-    'A tick marks a capability the module states today. Nothing is inferred, so an empty cell means we are not claiming it yet.',
+    'A tick marks what each module covers. Radar is open for pilots; Verify and Dossier are being built with design partners.',
   matrixColumnLabel: 'CAPABILITY',
   plannedLabel: 'Planned',
 } as const;

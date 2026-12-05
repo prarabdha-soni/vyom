@@ -32,6 +32,7 @@ export const SESSION_COOKIE_OPTIONS = {
 
 /** First URL segments that are never a tenant slug. */
 export const RESERVED_PATHS = [
+  'literature',
   'products',
   'platform',
   'how-we-start',
@@ -56,6 +57,7 @@ const PUBLIC_EXACT = new Set([
   '/login',
   '/pricing',
   '/book-demo',
+  '/literature',
   '/intelligence',
   '/products',
   '/platform',
@@ -68,12 +70,15 @@ const PUBLIC_EXACT = new Set([
   '/benchmark',
   // Load-balancer health check (container deployments).
   '/healthz',
-  // Crawler files: the edge gateway must never send these to /login.
+  // Crawler files and share images: the edge gateway must never send these to /login.
   '/robots.txt',
   '/sitemap.xml',
+  '/opengraph-image',
+  '/twitter-image',
 ]);
 
 const PUBLIC_PREFIXES = [
+  '/literature/',
   '/products/',
   '/platform/',
   '/how-we-start/',

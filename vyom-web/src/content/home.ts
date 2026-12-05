@@ -5,10 +5,15 @@
  * target, or sample data shown behind a SAMPLE DATA chip.
  */
 
+import { siteConfig } from '~/site.config';
+
+const DELOITTE_PV =
+  'https://www2.deloitte.com/us/en/pages/life-sciences-and-health-care/articles/transforming-pharmacovigilance-systems-automation-technology-analytics-for-patient-safety.html';
+
 export const homeMeta = {
-  title: 'Vyom — The operating system for modern patient safety',
+  title: 'Vyom — Drug safety, proven on your own data',
   description:
-    'The operating system for modern patient safety. Connect fragmented evidence and workflows with traceable review across literature, cases and product-quality concerns.',
+    `Literature screening, case checks and safety reports, with every finding linked to its source. Start with weekly literature screening, free for ${siteConfig.pilot.weeks} weeks, run alongside your current process.`,
 } as const;
 
 export const hero = {
@@ -19,12 +24,11 @@ export const hero = {
    * phrase — change the wording here and the emphasis follows.
    */
   headline: {
-    before: 'The operating system for ',
-    highlight: 'modern patient safety',
+    before: 'Drug safety, proven on ',
+    highlight: 'your own data',
     after: '.',
   },
-  subline:
-    'Turn fragmented safety data and manual workflows into connected, intelligent and traceable safety operations.',
+  subline: `Start with weekly literature screening, free for ${siteConfig.pilot.weeks} weeks, run alongside your current process.`,
   /**
    * The first thing in the hero: opens the sample dashboard directly (as the PV reviewer; the top bar
    * switches role). Shown only while the sample workspace is on.
@@ -34,8 +38,8 @@ export const hero = {
     detail: 'Demo Pharma (FICTIONAL), no sign-up',
     href: '/demo-pharma/dashboard/',
   },
-  primaryCta: { label: 'Book a Demo', href: '/book-demo' },
-  secondaryCta: { label: 'Explore the Platform', href: '/platform' },
+  primaryCta: { label: 'Start a free literature pilot', href: '/literature' },
+  secondaryCta: { label: 'Explore the platform', href: '/platform' },
   footnote: 'Vyom connects and checks the evidence. Qualified people review it and decide.',
 } as const;
 
@@ -198,10 +202,21 @@ export const problem = {
   statsLabel: 'CONTEXT · SOURCED MARKET FACTS',
   /** Sourced market facts. The source is shown under each. */
   stats: [
-    { value: '40–85%', label: 'of drug-safety budgets go to case processing.', source: 'SOURCE · DELOITTE' },
-    { value: '10–15%', label: 'growth in case volumes, every year.', source: 'SOURCE · DELOITTE' },
-    { value: '1M+', label: 'adverse-event reports reach the US FDA each year.', source: 'SOURCE · US FDA' },
-    { value: '47%', label: 'of US generic prescriptions are supplied by India.', source: 'SOURCE · GTRI' },
+    { value: '40–85%', label: 'of drug-safety budgets go to case processing.', source: 'SOURCE · DELOITTE', sourceHref: DELOITTE_PV },
+    { value: '10–15%', label: 'growth in case volumes, every year.', source: 'SOURCE · DELOITTE', sourceHref: DELOITTE_PV },
+    {
+      value: '2M+',
+      label: 'adverse-event and medication-error reports reach the US FDA each year.',
+      source: 'SOURCE · US FDA',
+      sourceHref: 'https://www.fda.gov/media/158614/download',
+    },
+    {
+      value: '47%',
+      label: 'of US generic prescriptions are supplied by India.',
+      source: 'SOURCE · IQVIA INSTITUTE (2024 REPORT, 2022 DATA)',
+      sourceHref:
+        'https://www.iqvia.com/en-gb/insights/the-iqvia-institute/reports-and-publications/reports/us-india-medicine-partnership',
+    },
   ],
 } as const;
 
@@ -263,18 +278,11 @@ export const platformModules = {
   ],
   more: [
     {
-      icon: 'network',
-      name: 'Safety Intelligence',
-      body: 'Public drug-quality alerts and historical incidents, with every statement linked to its source.',
-      chip: 'PUBLIC PREVIEW',
-      link: { label: 'Open the preview', href: '/intelligence' },
-    },
-    {
       icon: 'signal',
       name: 'Signal Intelligence',
       body: 'Patterns across cases, products and literature, with the evidence and the uncertainty shown.',
       chip: 'ROADMAP',
-      link: null,
+      link: null as { readonly label: string; readonly href: string } | null,
     },
   ],
 } as const;
@@ -360,7 +368,7 @@ export const trust = {
     { icon: 'users', title: 'Role-based permissions', body: 'Access is granted by role and need, for each organisation.' },
     { icon: 'list', title: 'Traceable changes', body: 'Who changed what, when and why, with full review history.' },
     { icon: 'sliders', title: 'Configurable workflows', body: 'Validation rules and approval steps are set by your quality team.' },
-    { icon: 'lock', title: 'Data protection', body: 'Isolated, encrypted data for each customer, with controlled access.' },
+    { icon: 'lock', title: 'Data protection', body: 'Each customer’s data will sit in its own isolated tenant, encrypted in transit and at rest.' },
     { icon: 'shield', title: 'Validation support', body: 'Built to support customer validation and applicable regulatory requirements.' },
   ],
   footnote: 'DESIGN PRINCIPLES · NOT CERTIFICATIONS',
@@ -380,8 +388,8 @@ export const platformSection = {
   assurances: [
     { icon: 'chart', text: 'Evaluation gate on every model, prompt or rule change' },
     { icon: 'list', text: 'Complete, time-stamped, attributable audit trail' },
-    { icon: 'lock', text: 'Isolated, encrypted data for every customer' },
-    { icon: 'pin', text: 'Hosted in India, with zero-retention model providers' },
+    { icon: 'lock', text: 'Commitment: an isolated, encrypted tenant for every customer' },
+    { icon: 'pin', text: 'Commitment: customer data stored in India, zero-retention hosted models' },
   ],
 } as const;
 
