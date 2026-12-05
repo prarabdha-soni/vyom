@@ -1,10 +1,11 @@
 import Link from 'next/link';
+import { cn } from '@/lib/cn';
 import { platformModules } from '@/content/home';
 import { getProduct, statusLabel } from '@/content/products';
 import { ArrowRightIcon, CheckIcon, moduleIcons, productIcons } from '@/components/icons';
 import { Chip, Section, SectionHeading } from '@/components/ui';
 
-/** The three modules as large cards, then the public preview and the roadmap. */
+/** The three modules as large cards, then what is on the roadmap. */
 export function Platform() {
   return (
     <Section id="platform" alt>
@@ -65,7 +66,13 @@ export function Platform() {
           })}
         </ul>
 
-        <ul data-reveal className="m-0 grid list-none grid-cols-1 gap-4 p-0 md:grid-cols-2">
+        <ul
+          data-reveal
+          className={cn(
+            'm-0 grid list-none grid-cols-1 gap-4 p-0',
+            platformModules.more.length > 1 && 'md:grid-cols-2',
+          )}
+        >
           {platformModules.more.map((item) => {
             const Icon = moduleIcons[item.icon];
             return (

@@ -60,10 +60,10 @@ export const products: readonly Product[] = [
     name: 'Vyom Radar',
     shortName: 'Radar',
     kicker: '01 · INTAKE',
-    summary: 'From scattered inboxes and journals to one screened, structured intake.',
-    headline: 'Every inbox and every journal, screened and structured.',
+    summary: 'Weekly literature screening for every molecule you market, plus intake from safety inboxes and forms.',
+    headline: 'Weekly literature screening for every molecule you market, plus intake from safety inboxes and forms.',
     description:
-      'Weekly literature screening and case intake from safety email, call notes and forms, de-duplicated and triaged, with every decision left to your team.',
+      'Approved search strategies for global and Indian journals, with results de-duplicated and triaged, and every decision left to your team.',
     pricing: 'PER MOLECULE / MONTH',
     pricingUnit: 'Per molecule per month',
     problem:

@@ -35,6 +35,8 @@ export const metadata: Metadata = {
     locale: 'en_IN',
     url: siteConfig.url,
   },
+  // Titles and descriptions follow each page's own; the image is generated in opengraph-image.tsx.
+  twitter: { card: 'summary_large_image' },
 };
 
 export const viewport: Viewport = {

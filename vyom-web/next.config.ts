@@ -17,11 +17,18 @@ const nextConfig: NextConfig = {
   images: { unoptimized: true },
   reactStrictMode: true,
   async redirects() {
-    return Object.entries(retiredProducts).map(([slug, destination]) => ({
+    const products = Object.entries(retiredProducts).map(([slug, destination]) => ({
       source: `/products/${slug}`,
       destination,
       permanent: true,
     }));
+    // Safety Intelligence is now the official-alerts list only (2026-12-05).
+    const intelligence = ['/intelligence', '/intelligence/cases', '/intelligence/cases/:path*'].map((source) => ({
+      source,
+      destination: '/intelligence/alerts/',
+      permanent: true,
+    }));
+    return [...products, ...intelligence];
   },
 };
 

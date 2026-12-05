@@ -68,9 +68,11 @@ const PUBLIC_EXACT = new Set([
   '/benchmark',
   // Load-balancer health check (container deployments).
   '/healthz',
-  // Crawler files: the edge gateway must never send these to /login.
+  // Crawler files and share images: the edge gateway must never send these to /login.
   '/robots.txt',
   '/sitemap.xml',
+  '/opengraph-image',
+  '/twitter-image',
 ]);
 
 const PUBLIC_PREFIXES = [

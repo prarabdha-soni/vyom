@@ -81,7 +81,7 @@ export const howWeStartPage = {
       {
         question: 'What happens to our data?',
         answer:
-          'It is processed and stored in India, encrypted in transit and at rest, and isolated in your own tenant. We do not train models on it, and model providers are used under zero-retention terms. You can ask for your data to be deleted at any point, including after a benchmark. Access is logged in the same audit trail as everything else.',
+          'We do not process any customer data yet; these are our commitments for when we do. Customer data will be stored in India. Any processing outside India will be named in your agreement before your data is used. Each customer’s data will sit in its own isolated tenant, encrypted in transit and at rest. We will use hosted models only under zero-retention terms agreed in writing with the provider. We will not train models on your data without your written consent. You will be able to ask for your data to be deleted at any point, including after a benchmark.',
       },
       {
         question: 'What if the benchmark makes us look bad?',

@@ -1,10 +1,12 @@
 import type { Metadata } from 'next';
-import { benchmarkPage, benchmarkRuns } from '@/content/benchmark';
+import { benchmarkPage, benchmarkPublished, benchmarkRuns } from '@/content/benchmark';
 import { PageHero, Section, SectionHeading } from '@/components/ui';
 
 export const metadata: Metadata = {
   title: benchmarkPage.title,
   description: benchmarkPage.description,
+  // Not indexed until the first run is published.
+  ...(benchmarkPublished ? {} : { robots: { index: false, follow: false } }),
 };
 
 export default function BenchmarkPage() {

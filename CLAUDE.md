@@ -133,10 +133,12 @@ site.config.ts
    `VY-412`, case ids `VY-CASE-xxxx`, and `Vendor A`. Vendor A is marked `(FICTIONAL)`.
    The sample tenant is `demo-pharma`, marked `(FICTIONAL)` (agreed 2026-11-27;
    `demo-hospital` and `demo-tpa` are retired), with users at `@demo-pharma.example`.
-   **Exception (agreed 2026-10-27):** `/intelligence` shows real public-source
-   incidents. Every statement there cites a source that was actually read, the
-   content carries a `PUBLIC SOURCE` chip, and a company is named only as the
-   cited source names it. Sample screens everywhere else stay fictional.
+   **Exception (narrowed 2026-12-05):** `/intelligence/alerts` lists official
+   drug-quality alerts (CDSCO, WHO) at the alert level only: issuer, the
+   alert's own title, period, release date, entry count and a link to the
+   original document, under a `PUBLIC SOURCE` chip. No incident pages, and no
+   product, batch or manufacturer rows. `/intelligence` and every old case URL
+   redirect there.
 4. **Never name a competitor.** Compare against "services firms" and
    "software platforms" only.
 5. **The Concept preview notice bar** is controlled by one flag in `site.config.ts`
@@ -144,13 +146,27 @@ site.config.ts
 6. **All copy lives in typed content files** under `src/content/`. Components render
    content; they never hold it. `products.ts` lists the three modules — Vyom Radar,
    Vyom Verify, Vyom Dossier — and has a `flagship` setting, default `"verify"`.
-7. **Placeholders stay visibly marked** — `[YOUR EMAIL]` and friends live in
-   `site.config.ts` and keep their brackets until the owner replaces them.
+7. **Never publish placeholder text.** Owner-supplied values (contact email,
+   operator, founder, site address) live in `site.config.ts`. `npm run check`
+   runs `scripts/check-placeholders.mjs`, which fails on a bracketed all-caps
+   placeholder such as `[YOUR EMAIL]`, TODO, TBD, "lorem ipsum" or "to be
+   announced" in `src/` or the built pages.
 8. Blue accent means **AI activity**. Amber means **a human or physician decision**.
    Never mix them. Green means **verified or complete**; rose means **locked or
    overdue**. Output of the rule-based demo engine is not AI and is never blue.
 9. **Indian English** spelling, as in the design: "hospitalised", "signal",
    "programme" where it occurs.
+10. **Never name a real company, person, hospital, product or batch**, except an
+    official alert's own title and link on `/intelligence/alerts`.
+11. **Citing a third party as the source of a statistic is allowed** (with its
+    link); comparing Vyom with a competitor is not.
+12. **No hospital claims, TPA or RCM content.** Hospitals appear only as a
+    source of adverse-event reports (e.g. "Hospital pharmacy note"), and
+    "claim" only in the sense of a statement ("evidence over claims").
+13. **No customer data is processed yet.** Anything about how customer data is
+    handled is written as a commitment ("will"), never as a present fact.
+14. **VyomBench stays hidden** (nav, footer, home, sitemap; `/benchmark` is
+    `noindex`) while `benchmarkRuns` in `src/content/benchmark.ts` is empty.
 
 ## Quality bar
 

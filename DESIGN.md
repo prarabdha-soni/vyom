@@ -227,7 +227,7 @@ Order is exactly as designed. Nav links point to real routes rather than page an
 
 11. **CTA** (`#benchmark`, cta starfield, 112px padding, centred, max 760px) —
     eyebrow `DESIGN PARTNERS`, H2 "Become a Vyom design partner.", lead, two buttons,
-    and `[YOUR EMAIL] · GURUGRAM, INDIA` in mono.
+    and the contact email (`site.config.ts`) `· GURUGRAM, INDIA` in mono.
 
 12. **Footer** (`#company`, `bg-page`, 64px top / 36px bottom) — logo, tagline
     "AI-native drug safety, built in India for the world.", `GURUGRAM, INDIA`, and three
@@ -280,7 +280,7 @@ Recorded so they are deliberate, not drift:
    descriptions and status chips. The design shows only a chevron.
 3. **Privacy and Terms links** are added to the footer bottom bar; the design has none,
    but the prompt requires both routes.
-4. **`[YOUR EMAIL]`** stays visibly marked until replaced; it lives in `site.config.ts`.
+4. **No placeholder ships.** Owner values live in `site.config.ts`; `npm run check` fails on any bracketed placeholder.
 5. **Phone padding** (16px side, 64px section) is added; the design is a fixed 1440px canvas.
 6. **Light theme (2026-11-27).** The original dark navy palette is replaced by the light
    palette in section 1, on the owner's instruction. The design mock still governs layout.

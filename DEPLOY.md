@@ -169,9 +169,9 @@ and sample data.
 
 Before flipping the switch, clear these:
 
-- [ ] Replace `email: '[YOUR EMAIL]'` in `vyom-web/site.config.ts`.
-- [ ] Replace `[BIO PLACEHOLDER]` and `[ADVISERS PLACEHOLDER]` in
-      `vyom-web/src/content/company.ts`.
+- [x] Contact email, operator and founder are set in `vyom-web/site.config.ts`
+      (2026-12-05); `npm run check` fails on any leftover placeholder.
+- [ ] When the Vyom domain is live, change `SITE_URL` in `vyom-web/site.config.ts`.
 - [ ] Have a lawyer review `/privacy` and `/terms`, then remove the draft notice
       in `vyom-web/src/content/legal.ts` and update the "Last updated" dates.
 - [ ] Set `NEXT_PUBLIC_SITE_URL` to the live origin (§6).

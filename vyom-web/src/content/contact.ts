@@ -63,4 +63,13 @@ export const contactPage = {
       'We have opened a pre-filled message in your mail app. If nothing happened, your browser may have blocked it — use the address below instead.',
     fallbackLabel: 'OR WRITE TO US DIRECTLY',
   },
+
+  /** Shown under the form on /book-demo and /contact, for when no mail app opens. */
+  emailFallback: {
+    before: 'If no email app opens, write to ',
+    after: '.',
+    copy: 'Copy address',
+    copied: 'Copied',
+    copyFailed: 'Copy failed — select the address instead',
+  },
 } as const;

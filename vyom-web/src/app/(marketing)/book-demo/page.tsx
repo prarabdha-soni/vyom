@@ -2,13 +2,14 @@ import type { Metadata } from 'next';
 import { bookDemoPage } from '@/content/bookDemo';
 import { CheckIcon } from '@/components/icons';
 import { BenchmarkForm } from '@/components/contact/BenchmarkForm';
+import { EmailFallback } from '@/components/contact/EmailFallback';
 import { SkyWash } from '@/components/site';
 import { Container, Eyebrow } from '@/components/ui';
 
 export const metadata: Metadata = {
   title: 'Book a demo',
   description:
-    'Book a Vyom walkthrough for a hospital TPA desk or pharmacovigilance team. Sample data first, then a free retrospective benchmark if you want proof before price.',
+    'See Vyom on sample data, then get a free retrospective benchmark on your own literature or cases.',
 };
 
 export default function BookDemoPage() {
@@ -36,8 +37,9 @@ export default function BookDemoPage() {
               ))}
             </ul>
           </div>
-          <div className="min-w-0 flex-[1_1_380px]">
+          <div className="flex min-w-0 flex-col gap-4 flex-[1_1_380px]">
             <BenchmarkForm />
+            <EmailFallback />
           </div>
         </div>
       </Container>

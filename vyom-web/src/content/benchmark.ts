@@ -7,6 +7,12 @@ export type BenchmarkRun = {
 
 export const benchmarkRuns: readonly BenchmarkRun[] = [];
 
+/**
+ * VyomBench is linked, listed in the sitemap and indexable only once a run is
+ * published. Adding the first run above brings it back with no code changes.
+ */
+export const benchmarkPublished = benchmarkRuns.length > 0;
+
 export const benchmarkPage = {
   title: 'VyomBench results',
   description:
